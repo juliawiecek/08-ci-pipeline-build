@@ -24,18 +24,24 @@ pipeline {
 
         stage('Build Image') {
             steps {
-                // Builds the Docker image using the multi-stage Dockerfile from Lab 06.
-                // Tags with the Jenkins build number so every build produces a uniquely
-                // tagged image — avoids overwriting previous builds' artefacts.
-                sh "docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} ."
+                dir('starter') {
+                    // Changes working directory to the starter folder where the Dockerfile is located.
+                    // This is required because the Dockerfile is not in the root of the repo.
+                    // Builds the Docker image using the multi-stage Dockerfile from Lab 06.
+                    // Tags with the Jenkins build number so every build produces a uniquely
+                    // tagged image — avoids overwriting previous builds' artefacts.
+                    sh "docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} ."
+                }
             }
         }
 
         stage('Test') {
             steps {
-                // Runs the Maven test suite inside the build environment.
-                // -B (batch mode) suppresses interactive prompts so output is clean in logs.
-                sh "mvn -B test"
+                dir('starter') {
+                    // Runs the Maven test suite inside the build environment.
+                    // -B (batch mode) suppresses interactive prompts so output is clean in logs.
+                    sh "mvn -B test"
+                }
             }
             post {
                 always {

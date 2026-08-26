@@ -6,6 +6,10 @@
 
 pipeline {
     agent any
+    tools {
+        jdk 'JDK21'   // name must match a configured JDK in Manage Jenkins → Tools
+        maven 'Maven3' // if using Maven tool installations too
+    }
 
     environment {
         IMAGE_NAME = "team-skeleton"
